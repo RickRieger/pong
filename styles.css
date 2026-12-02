@@ -39,3 +39,87 @@ body {
     right: 0;
 }
 
+/* ----- Added in 2026 to make it a playable game ----- */
+
+/* The game is 700px wide, or narrower to fit a phone's width or a short
+   window's height (leaving room for the score and the controls text). */
+.game {
+    width: min(700px, calc(100vw - 32px), calc((100vh - 190px) * 1.4));
+    color: white;
+    font-family: system-ui, sans-serif;
+}
+
+/* The frame takes up the game area's on-screen space at the right
+   7:5 shape. The game area inside stays 700 x 500 for the code and is
+   scaled down to fill the frame (see fitToScreen() in script.js). */
+.game-frame {
+    width: 100%;
+    aspect-ratio: 700 / 500;
+    overflow: hidden;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.scoreboard strong {
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+}
+
+.game-area {
+    transform-origin: top left;
+    cursor: none;
+    touch-action: none;   /* dragging moves the paddle instead of scrolling */
+    user-select: none;
+    overflow: hidden;
+}
+
+.message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 40px;
+    color: #333;
+    font-size: 28px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.message:empty {
+    display: none;
+}
+
+.controls {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+kbd {
+    border: 1px solid #888;
+    border-radius: 4px;
+    padding: 0 5px;
+    font-family: inherit;
+    color: white;
+}
+
+
+/* Short windows, such as a phone turned sideways: hide the controls text
+   so the game area can be bigger. */
+@media (max-height: 500px) {
+    .controls {
+        display: none;
+    }
+
+    .game {
+        width: min(700px, calc(100vw - 32px), calc((100vh - 70px) * 1.4));
+    }
+}
