@@ -52,8 +52,22 @@ function update() {
 
     // If the computer paddle goes off the edge of the screen, bring it back
     // computerPaddleYPosition = computerPaddleYPosition % (GAME_AREA_HEIGHT - PADDLE_HEIGHT);
-    ballXPosition = ballXPosition % (GAME_AREA_WIDTH - BALL_SIZE)
-    ballYPosition = ballYPosition % (GAME_AREA_HEIGHT - BALL_SIZE)
+    // Added in 2026: bounce off the walls instead of wrapping around.
+    // Keep the ball inside the area, and point its velocity back inward.
+    if (ballXPosition <= 0) {
+        ballXPosition = 0;
+        ballXVelocity = Math.abs(ballXVelocity);
+    } else if (ballXPosition >= GAME_AREA_WIDTH - BALL_SIZE) {
+        ballXPosition = GAME_AREA_WIDTH - BALL_SIZE;
+        ballXVelocity = -Math.abs(ballXVelocity);
+    }
+    if (ballYPosition <= 0) {
+        ballYPosition = 0;
+        ballYVelocity = Math.abs(ballYVelocity);
+    } else if (ballYPosition >= GAME_AREA_HEIGHT - BALL_SIZE) {
+        ballYPosition = GAME_AREA_HEIGHT - BALL_SIZE;
+        ballYVelocity = -Math.abs(ballYVelocity);
+    }
 
 
 
