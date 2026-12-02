@@ -70,3 +70,18 @@ function loop() {
     window.requestAnimationFrame(loop);
 }
 window.requestAnimationFrame(loop);
+
+// Shrink the whole game to fit small screens such as phones (added in 2026).
+// zoom scales the game area and everything in it, so the positions above
+// stay in the game's own 700 x 500 pixels.
+const gameArea = document.querySelector('.game-area');
+function fitToScreen() {
+    const scale = Math.min(
+        1,
+        (window.innerWidth - 32) / GAME_AREA_WIDTH,
+        (window.innerHeight - 32) / GAME_AREA_HEIGHT
+    );
+    gameArea.style.zoom = scale;
+}
+fitToScreen();
+window.addEventListener('resize', fitToScreen);
