@@ -9,55 +9,56 @@ const PADDLE_WIDTH = 20;
 // Size of the ball (in px)
 const BALL_SIZE = 20;
 
-// Get the computer paddle element
+// Get the computer paddle and ball elements
 const computerPaddle = document.querySelector('.computer-paddle');
+const ball = document.querySelector('.ball');
 
-// Get the ball element
-const ball = document.querySelector('.ball')
+// Initial computer paddle y-position and y-velocity (px per frame)
+let computerPaddleYPosition = 0;
+let computerPaddleYVelocity = 2;
 
-//  ball x and y position and velocity
+// Initial ball position and velocity (px per frame)
 let ballXPosition = 0;
 let ballYPosition = 0;
 let ballXVelocity = 3;
 let ballYVelocity = 1;
 
-// Initial computer paddle y-position and y-velocity
-let computerPaddleYPosition = 0;
-let computerPaddleYVelocity = 2;
-
-
-
 // Update the pong world
 function update() {
-
-    if (computerPaddleYVelocity === -2 && computerPaddleYPosition <= 0){
-        computerPaddleYVelocity = 2;
-    }
-    else if (computerPaddleYPosition >= (GAME_AREA_HEIGHT - PADDLE_HEIGHT)){
-        computerPaddleYVelocity = -2
-    }
-
-
-    // Update the computer paddle's position
-
+    // Move the computer paddle, and turn it around at the top and bottom
     computerPaddleYPosition = computerPaddleYPosition + computerPaddleYVelocity;
+    if (computerPaddleYPosition <= 0) {
+        computerPaddleYPosition = 0;
+        computerPaddleYVelocity = Math.abs(computerPaddleYVelocity);
+    } else if (computerPaddleYPosition >= GAME_AREA_HEIGHT - PADDLE_HEIGHT) {
+        computerPaddleYPosition = GAME_AREA_HEIGHT - PADDLE_HEIGHT;
+        computerPaddleYVelocity = -Math.abs(computerPaddleYVelocity);
+    }
 
-    // if (computerPaddleYPosition === GAME_AREA_HEIGHT - PADDLE_HEIGHT){
-    //     computerPaddleYPosition = computerPaddleYPosition - computerPaddleYVelocity;
-    // }
-   console.log(computerPaddleYPosition);
-    // Update the ball's position
+    // Move the ball
     ballXPosition = ballXPosition + ballXVelocity;
     ballYPosition = ballYPosition + ballYVelocity;
 
-    // If the computer paddle goes off the edge of the screen, bring it back
-    // computerPaddleYPosition = computerPaddleYPosition % (GAME_AREA_HEIGHT - PADDLE_HEIGHT);
-    ballXPosition = ballXPosition % (GAME_AREA_WIDTH - BALL_SIZE)
-    ballYPosition = ballYPosition % (GAME_AREA_HEIGHT - BALL_SIZE)
+    // Bounce off the left and right walls: keep the ball inside the area,
+    // and point its x-velocity back inward (bounce added in 2026)
+    if (ballXPosition <= 0) {
+        ballXPosition = 0;
+        ballXVelocity = Math.abs(ballXVelocity);
+    } else if (ballXPosition >= GAME_AREA_WIDTH - BALL_SIZE) {
+        ballXPosition = GAME_AREA_WIDTH - BALL_SIZE;
+        ballXVelocity = -Math.abs(ballXVelocity);
+    }
 
+    // Bounce off the top and bottom walls the same way, with the y-velocity
+    if (ballYPosition <= 0) {
+        ballYPosition = 0;
+        ballYVelocity = Math.abs(ballYVelocity);
+    } else if (ballYPosition >= GAME_AREA_HEIGHT - BALL_SIZE) {
+        ballYPosition = GAME_AREA_HEIGHT - BALL_SIZE;
+        ballYVelocity = -Math.abs(ballYVelocity);
+    }
 
-
-    // Apply the y-position 
+    // Apply the positions
     computerPaddle.style.top = `${computerPaddleYPosition}px`;
     ball.style.left = `${ballXPosition}px`;
     ball.style.top = `${ballYPosition}px`;
@@ -69,3 +70,18 @@ function loop() {
     window.requestAnimationFrame(loop);
 }
 window.requestAnimationFrame(loop);
+
+// Shrink the whole game to fit small screens such as phones (added in 2026).
+// zoom scales the game area and everything in it, so the positions above
+// stay in the game's own 700 x 500 pixels.
+const gameArea = document.querySelector('.game-area');
+function fitToScreen() {
+    const scale = Math.min(
+        1,
+        (window.innerWidth - 32) / GAME_AREA_WIDTH,
+        (window.innerHeight - 32) / GAME_AREA_HEIGHT
+    );
+    gameArea.style.zoom = scale;
+}
+fitToScreen();
+window.addEventListener('resize', fitToScreen);
