@@ -9,13 +9,29 @@
 </head>
 <body>
 
-    <div class="game-area">
+    <div class="game">
+        <div class="scoreboard">
+            <span>You <strong class="player-score">0</strong></span>
+            <span><strong class="computer-score">0</strong> Computer</span>
+        </div>
 
-        <div class="paddle player-paddle"></div>
+        <div class="game-frame">
+            <div class="game-area">
 
-        <div class="ball"></div>
+                <div class="paddle player-paddle"></div>
 
-        <div class="paddle computer-paddle"></div>
+                <div class="ball"></div>
+
+                <div class="paddle computer-paddle"></div>
+
+                <div class="message" role="status" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <p class="controls">
+            Move your paddle (left) with <kbd>W</kbd> / <kbd>S</kbd>, the arrow keys, the mouse, or by dragging on a touch screen.
+            <kbd>Space</kbd> pauses. First to 7 wins.
+        </p>
     </div>
 
     <script src="script.js"></script>
